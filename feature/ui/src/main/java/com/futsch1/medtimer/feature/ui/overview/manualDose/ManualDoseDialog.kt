@@ -679,7 +679,8 @@ private fun MedicineSearchField(query: String, onSearch: (String) -> Unit) {
         onValueChange = onSearch,
         modifier = Modifier
             .fillMaxWidth()
-            .testTag(ManualDoseTestTags.MEDICINE_SEARCH),
+            .testTag(ManualDoseTestTags.MEDICINE_SEARCH)
+            .padding(bottom = 12.dp),
         label = { Text(stringResource(R.string.search)) },
         leadingIcon = { Icon(painterResource(R.drawable.search), contentDescription = null) },
         singleLine = true,
