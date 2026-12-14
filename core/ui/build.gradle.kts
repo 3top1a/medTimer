@@ -8,7 +8,9 @@ plugins {
 android {
     namespace = "com.futsch1.medtimer.core.ui"
     compileSdk {
-        version = release(37) { minorApiLevel = 1 }
+        version = release(37) {
+            minorApiLevel = 2
+        }
     }
 
     defaultConfig {

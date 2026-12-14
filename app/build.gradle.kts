@@ -12,9 +12,6 @@ plugins {
 
 android {
     namespace = "com.futsch1.medtimer"
-    compileSdk {
-        version = release(37) { minorApiLevel = 1 }
-    }
 
     defaultConfig {
         applicationId = "com.futsch1.medtimer"
@@ -136,6 +133,11 @@ android {
         disable.add("GradleDependency")
         disable.add("AndroidGradlePluginVersion")
         disable.add("OldTargetApi")
+    }
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
     }
 }
 
