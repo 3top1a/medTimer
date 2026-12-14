@@ -214,14 +214,6 @@ fun OverviewScreen(
                         onDaySelected = onDaySelected,
                         modifier = Modifier.fillMaxWidth(),
                     )
-
-                    OverviewFilterRow(
-                        activeFilters = state.activeFilters,
-                        onToggleFilter = onToggleFilter,
-                        modifier = Modifier
-                            .align(Alignment.CenterHorizontally)
-                            .padding(vertical = 4.dp),
-                    )
                 }
             }
         }
