@@ -165,7 +165,7 @@ class PreferencesDataSource @Inject constructor(
             ),
             dismissNotificationAction = when (sharedPreferences.getString(
                 DISMISS_NOTIFICATION_ACTION,
-                "0"
+                "1"
             )) {
                 "0" -> DismissNotificationAction.SKIP
                 "1" -> DismissNotificationAction.SNOOZE

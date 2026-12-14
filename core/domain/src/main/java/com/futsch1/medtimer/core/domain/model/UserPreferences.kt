@@ -74,7 +74,7 @@ data class UserPreferences(
                 snoozeDuration = 15.toDuration(DurationUnit.MINUTES),
                 overrideDnd = false,
                 stickyOnLockscreen = false,
-                dismissNotificationAction = DismissNotificationAction.SKIP,
+                dismissNotificationAction = DismissNotificationAction.SNOOZE,
                 cannotSkipReminders = false,
                 bigNotifications = false,
                 combineNotifications = false,

@@ -95,28 +95,9 @@ abstract class ReminderNotificationFactory(
 
     fun buildActions(
     ) {
-        when (preferencesDataSource.preferences.value.dismissNotificationAction) {
-            DismissNotificationAction.SKIP -> {
-                addTakenAction()
-                addSnoozeAction()
-            }
-
-            DismissNotificationAction.SNOOZE -> {
-                addTakenAction()
-                addSkippedAction()
-            }
-
-            DismissNotificationAction.TAKE -> {
-                addSkippedAction()
-                addSnoozeAction()
-            }
-
-            DismissNotificationAction.NO_ACTION -> {
-                addTakenAction()
-                addSkippedAction()
-                addSnoozeAction()
-            }
-        }
+        addTakenAction()
+        addSkippedAction()
+        addSnoozeAction()
 
         addLocationSnoozeAction()
     }
