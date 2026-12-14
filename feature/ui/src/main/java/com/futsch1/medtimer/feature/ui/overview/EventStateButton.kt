@@ -102,7 +102,7 @@ internal fun EventStateButtonFace(state: OverviewState, modifier: Modifier = Mod
             contentAlignment = Alignment.Center,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(8.dp),
+                .padding(10.dp),
         ) { animatedState ->
             Icon(
                 painter = painterResource(animatedState.getImage()),
