@@ -182,10 +182,6 @@ private fun DialogContent(
                 modifier = Modifier.padding(horizontal = 24.dp),
                 onStepBack = onStepBack
             )
-            HorizontalDivider(
-                modifier = Modifier.padding(top = 20.dp),
-                color = MaterialTheme.colorScheme.outlineVariant,
-            )
 
             Column(
                 modifier = Modifier
@@ -198,7 +194,7 @@ private fun DialogContent(
                             Modifier
                         },
                     )
-                    .padding(horizontal = 24.dp, vertical = 20.dp),
+                    .padding(horizontal = 24.dp, vertical = 0.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 DoseStepContent(
@@ -267,21 +263,20 @@ private fun ColumnScope.DoseStepContent(
                         onLogRecentDose = onLogRecentDose,
                         onDeleteRecentDose = onDeleteRecentDose
                     )
-                    HorizontalDivider(
-                        modifier = Modifier.padding(vertical = 6.dp),
-                        color = MaterialTheme.colorScheme.outlineVariant,
-                    )
                 }
-                SectionLabel(R.string.choose_medicine)
-                if (state.totalEntries > ManualDoseConstants.SEARCH_MIN_MEDICINES) MedicineSearchField(
-                    searchQuery,
-                    onSearch
-                )
                 CustomButton(
                     R.string.medicine_name,
                     Modifier.fillMaxWidth(),
                     requireNonBlank = true,
                 ) { name -> onSelectMedicineEntry(ManualDoseMedicineEntry(name, null)) }
+                HorizontalDivider(
+                    modifier = Modifier.padding(vertical = 12.dp),
+                    color = MaterialTheme.colorScheme.outlineVariant,
+                )
+                if (state.totalEntries > ManualDoseConstants.SEARCH_MIN_MEDICINES) MedicineSearchField(
+                    searchQuery,
+                    onSearch
+                )
                 MedicineList(
                     medicineEntries = state.medicineEntries,
                     modifier = Modifier.heightIn(max = 300.dp),
@@ -291,11 +286,15 @@ private fun ColumnScope.DoseStepContent(
         }
 
         ManualDoseStep.AMOUNT -> {
-            SectionLabel(R.string.amount)
-            OutlinedButton(onClick = { onSelectAmount("") }, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.no_amount))
+            Column() {
+                OutlinedButton(
+                    onClick = { onSelectAmount("") },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(stringResource(R.string.no_amount))
+                }
+                CustomButton(R.string.amount, Modifier.fillMaxWidth(), onEntered = onSelectAmount)
             }
-            CustomButton(R.string.amount, Modifier.fillMaxWidth(), onEntered = onSelectAmount)
             AmountList(
                 amounts = state.amounts,
                 modifier = Modifier.weight(1f, fill = false),
@@ -304,11 +303,6 @@ private fun ColumnScope.DoseStepContent(
         }
 
         ManualDoseStep.TIME -> {
-            Text(
-                text = stringResource(R.string.time),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-            )
             SelectedDoseSummary(state)
             if (state.manualDoseIntervalReminders.isNotEmpty()) {
                 IntervalResetPicker(
@@ -399,13 +393,6 @@ private fun Header(state: ManualDoseState, modifier: Modifier = Modifier, onStep
             fontWeight = FontWeight.SemiBold,
         )
         GuidedSteps(state, onStepBack)
-        if (state.step == ManualDoseStep.AMOUNT) {
-            Text(
-                text = state.selectedMedicine?.label.orEmpty(),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
     }
 }
 
@@ -421,7 +408,7 @@ private fun GuidedSteps(state: ManualDoseState, onStepBack: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(bottom = 4.dp),
+            .padding(bottom = 0.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -485,7 +472,6 @@ private fun HeaderStepItem(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            HeaderIcon(complete, current, index)
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelMedium,
@@ -576,12 +562,6 @@ private fun RecentDoses(
     onDeleteRecentDose: (ManualDoseMedicineWithAmountEntry) -> Unit
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(
-            text = stringResource(R.string.quick_log, selectedDateTime),
-            modifier = Modifier.testTag(ManualDoseTestTags.QUICK_LOG_LABEL),
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.primary,
-        )
         doses.forEach { dose ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
