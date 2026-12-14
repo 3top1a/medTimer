@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -32,7 +33,6 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidViewBinding
 import androidx.navigation.NavController
@@ -210,7 +210,8 @@ fun AppNavigationScaffold(
                     icon = {
                         Icon(
                             painterResource(navItem.iconRes),
-                            contentDescription = stringResource(navItem.descriptionRes)
+                            contentDescription = stringResource(navItem.descriptionRes),
+                            modifier = Modifier.size(24.dp),
                         )
                     },
                     label = { Text(stringResource(navItem.labelRes)) },
@@ -250,4 +251,3 @@ private fun AppNavigationScaffoldBarPreview() {
         }
     }
 }
-
