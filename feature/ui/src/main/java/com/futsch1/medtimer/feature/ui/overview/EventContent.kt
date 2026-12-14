@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.futsch1.medtimer.core.common.helpers.MedicineHelper
+import com.futsch1.medtimer.core.common.helpers.noLineBreaks
 import com.futsch1.medtimer.core.domain.model.ReminderType
 import com.futsch1.medtimer.core.ui.getIcon
 import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
@@ -77,6 +78,18 @@ internal fun EventContent(
 
     val fadeSpec = MaterialTheme.motionScheme.slowEffectsSpec<Float>()
     Column(modifier.animateContentSize(MaterialTheme.motionScheme.slowSpatialSpec())) {
+        Crossfade(content.medicineName to content.dose, animationSpec = fadeSpec) { (medicineName, dose) ->
+            Text(
+                buildAnnotatedString {
+                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
+                        append(medicineName)
+                    }
+
+                    if (dose.isNotEmpty()) append(" (${dose.noLineBreaks()})")
+                },
+                style = MaterialTheme.typography.titleMedium,
+            )
+        }
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             itemVerticalAlignment = Alignment.CenterVertically,
@@ -122,16 +135,6 @@ internal fun EventContent(
                     Text(MedicineHelper.formatAmount(stock.after, stock.unit))
                 }
             }
-        }
-        Crossfade(content.medicineName to content.dose, animationSpec = fadeSpec) { (medicineName, dose) ->
-            Text(
-                buildAnnotatedString {
-                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
-                        append(medicineName)
-                    }
-                    if (dose.isNotEmpty()) append(" ($dose)")
-                },
-            )
         }
     }
 }
