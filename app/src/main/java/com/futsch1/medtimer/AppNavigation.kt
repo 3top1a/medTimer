@@ -3,12 +3,16 @@ package com.futsch1.medtimer
 import android.graphics.Rect
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.isImeVisible
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
@@ -28,6 +32,8 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidViewBinding
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination
@@ -35,6 +41,8 @@ import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.fragment.NavHostFragment
 import androidx.window.core.layout.WindowSizeClass.Companion.WIDTH_DP_MEDIUM_LOWER_BOUND
 import com.futsch1.medtimer.databinding.ContentMainBinding
+import com.futsch1.medtimer.core.ui.preview.MedTimerPreview
+import com.futsch1.medtimer.core.ui.theme.MedTimerTheme
 import com.futsch1.medtimer.core.ui.R as CoreUiR
 import com.futsch1.medtimer.feature.ui.R as FeatureUiR
 
@@ -179,3 +187,67 @@ fun AppNavigationScaffold(
         }
     }
 }
+
+/**
+ * Stateless overload: the bar or rail around [content], driven by plain parameters instead of a
+ * [NavController]. This is the target of previews, since it needs neither a Fragment NavHost nor an
+ * activity to host one.
+ */
+@Composable
+fun AppNavigationScaffold(
+    currentDestinationId: Int,
+    navigationSuiteType: NavigationSuiteType,
+    onNavItemClick: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    NavigationSuiteScaffold(
+        navigationSuiteItems = {
+            NAV_ITEMS.forEach { navItem ->
+                item(
+                    selected = currentDestinationId == navItem.destinationId,
+                    onClick = { onNavItemClick(navItem.destinationId) },
+                    icon = {
+                        Icon(
+                            painterResource(navItem.iconRes),
+                            contentDescription = stringResource(navItem.descriptionRes)
+                        )
+                    },
+                    label = { Text(stringResource(navItem.labelRes)) },
+                    modifier = Modifier.testTag(navItem.testTag),
+                )
+            }
+        },
+        modifier = modifier,
+        layoutType = navigationSuiteType,
+    ) {
+        content()
+    }
+}
+
+/** The NavHost content is a Fragment container, which a preview cannot inflate, so this stands in for one. */
+@Composable
+private fun PreviewNavContent() {
+    Surface(Modifier.fillMaxSize()) {
+        Text(
+            text = "Overview content",
+            style = MaterialTheme.typography.bodyLarge,
+            modifier = Modifier.padding(16.dp),
+        )
+    }
+}
+
+@MedTimerPreview
+@Composable
+private fun AppNavigationScaffoldBarPreview() {
+    MedTimerTheme {
+        AppNavigationScaffold(
+            currentDestinationId = FeatureUiR.id.overviewTab,
+            navigationSuiteType = NavigationSuiteType.NavigationBar,
+            onNavItemClick = {},
+        ) {
+            PreviewNavContent()
+        }
+    }
+}
+
