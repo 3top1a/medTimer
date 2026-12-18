@@ -1,9 +1,13 @@
+<!-- Material Symbols Rounded "snooze". The source viewBox is "0 -960 960 960", which Android
+     vectors cannot express, so the group shifts the path down instead of rewriting its coordinates. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:height="16dp"
-    android:width="16dp"
-    android:viewportHeight="960"
-    android:viewportWidth="960">
-      
-    <path android:fillColor="?android:colorForeground" android:pathData="M384,624h192v-48L459,576l117,-96v-48L384,432v48h117l-117,96v48ZM348.87,837.4q-61.14,-26.6 -106.4,-71.87 -45.27,-45.26 -71.87,-106.4Q144,598 144,528t26.6,-131.13q26.6,-61.14 71.87,-106.4 45.26,-45.27 106.4,-71.87Q410,192 480,192t131.13,26.6q61.14,26.6 106.4,71.87 45.27,45.26 71.87,106.4Q816,458 816,528t-26.6,131.13q-26.6,61.14 -71.87,106.4 -45.26,45.27 -106.4,71.87Q550,864 480,864t-131.13,-26.6ZM481,521ZM237,115l51,51 -170,170 -51,-51 170,-170ZM723,115 L893,285 842,336 672,166 723,115ZM479.78,792Q590,792 667,715.22t77,-187Q744,418 667.22,341t-187,-77Q370,264 293,340.78t-77,187Q216,638 292.78,715t187,77Z"/>
-    
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:pathData="m468-394 107-120q1-1 5-14v-16q0-13-8.5-21.5T550-574H410q-13 0-21.5 8.5T380-544q0 13 8.5 21.5T410-514h84L385-392q-1 1-5 14v14q0 13 8.5 21.5T410-334h140q13 0 21.5-8.5T580-364q0-13-8.5-21.5T550-394h-82ZM339.5-108.5q-65.5-28.5-114-77t-77-114Q120-365 120-440t28.5-140.5q28.5-65.5 77-114t114-77Q405-800 480-800t140.5 28.5q65.5 28.5 114 77t77 114Q840-515 840-440t-28.5 140.5q-28.5 65.5-77 114t-114 77Q555-80 480-80t-140.5-28.5ZM480-440ZM82-668q-11-11-11-28t11-28l114-114q11-11 28-11t28 11q11 11 11 28t-11 28L138-668q-11 11-28 11t-28-11Zm796 0q-11 11-28 11t-28-11L708-782q-11-11-11-28t11-28q11-11 28-11t28 11l114 114q11 11 11 28t-11 28ZM480-160q117 0 198.5-81.5T760-440q0-117-81.5-198.5T480-720q-117 0-198.5 81.5T200-440q0 117 81.5 198.5T480-160Z"
+            android:fillColor="?android:colorForeground" />
+    </group>
 </vector>
