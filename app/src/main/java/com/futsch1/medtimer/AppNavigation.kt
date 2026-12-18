@@ -115,7 +115,7 @@ private val NAV_ITEMS = listOf(
     TopLevelNavItem(
         FeatureUiR.id.statisticsTab,
         CoreUiR.drawable.bar_chart,
-        CoreUiR.string.analysis,
+        CoreUiR.string.statistics,
         CoreUiR.string.statistics_tab_description,
         NavTestTags.STATISTICS
     ),
