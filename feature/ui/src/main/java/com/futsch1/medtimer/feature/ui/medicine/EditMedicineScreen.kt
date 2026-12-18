@@ -279,7 +279,7 @@ private fun MedicineDetailsCard(
                     Icon(painterResource(R.drawable.medication_pill_bottle), stringResource(R.string.medicine_stock))
                 }
                 FilledIconButton(onClick = { onOpenSubmenu(EditMedicineSubmenus.Submenu.CALENDAR) }) {
-                    Icon(painterResource(R.drawable.calendar_week), stringResource(R.string.calendar))
+                    Icon(painterResource(R.drawable.calendar3), stringResource(R.string.calendar))
                 }
             }
         }

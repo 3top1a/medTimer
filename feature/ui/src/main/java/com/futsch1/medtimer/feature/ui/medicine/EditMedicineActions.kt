@@ -129,7 +129,7 @@ fun EditMedicineMenu(actions: EditMedicineActions) {
             item(CoreUiR.string.medicine_stock_settings, CoreUiR.drawable.medication_pill_bottle) {
                 actions.open(EditMedicineSubmenus.Submenu.STOCK_TRACKING)
             }
-            item(CoreUiR.string.calendar, CoreUiR.drawable.calendar_week) {
+            item(CoreUiR.string.calendar, CoreUiR.drawable.calendar3) {
                 actions.open(EditMedicineSubmenus.Submenu.CALENDAR)
             }
 
