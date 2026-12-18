@@ -138,7 +138,7 @@ private fun detailGroups(state: MedicineDetailsDialogUiState.Loaded): List<List<
         },
     ).takeIf { it.isNotEmpty() }
     val notes = state.notes.takeIf { it.isNotEmpty() }?.let {
-        listOf(DetailRow(R.drawable.journal_text, stringResource(R.string.notes), it))
+        listOf(DetailRow(R.drawable.notes, stringResource(R.string.notes), it))
     }
     return listOfNotNull(reminder, stock, dates, notes)
 }

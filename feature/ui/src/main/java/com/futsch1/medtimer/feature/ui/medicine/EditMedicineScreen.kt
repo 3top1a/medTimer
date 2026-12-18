@@ -270,7 +270,7 @@ private fun MedicineDetailsCard(
                 }
                 Spacer(Modifier.weight(1f))
                 FilledIconButton(onClick = onOpenNotes, enabled = notesAvailable) {
-                    Icon(painterResource(R.drawable.journal_text), stringResource(R.string.notes))
+                    Icon(painterResource(R.drawable.notes), stringResource(R.string.notes))
                 }
                 FilledIconButton(onClick = { onOpenSubmenu(EditMedicineSubmenus.Submenu.TAGS) }) {
                     Icon(painterResource(R.drawable.tag), stringResource(R.string.tags))

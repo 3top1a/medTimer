@@ -121,7 +121,7 @@ fun EditMedicineMenu(actions: EditMedicineActions) {
                 actions.open(EditMedicineSubmenus.Submenu.SETTINGS)
             }
             if (notes != null) {
-                item(CoreUiR.string.notes, CoreUiR.drawable.journal_text) { showNotes = true }
+                item(CoreUiR.string.notes, CoreUiR.drawable.notes) { showNotes = true }
             }
             item(CoreUiR.string.tags, CoreUiR.drawable.tag) {
                 actions.open(EditMedicineSubmenus.Submenu.TAGS)
