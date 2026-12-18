@@ -1,5 +1,6 @@
 package com.futsch1.medtimer.feature.ui.overview
 
+import android.annotation.SuppressLint
 import android.app.AlarmManager
 import android.content.Context
 import android.content.Intent
@@ -132,6 +133,7 @@ private fun requestExactAlarmPermissionIfNeeded(context: Context) {
 }
 
 /** Stateless screen — the `@Preview`/test target. Renders purely from its inputs. */
+@SuppressLint("UnusedBoxWithConstraintsScope")
 @Composable
 @SuppressWarnings("kotlin:S107")
 fun OverviewScreen(
@@ -155,8 +157,8 @@ fun OverviewScreen(
     // its events without starting another day transition.
     val dayContents = remember { mutableStateMapOf<LocalDate, ImmutableList<OverviewEvent>>() }
     dayContents[state.day] = state.events
-    val rangeStart = remember { LocalDate.now().minusYears(3) }
-    val rangeEnd = maxOf(state.simulatedThrough, LocalDate.now().plusDays(DEFAULT_SIMULATION_DAYS))
+//    val rangeStart = remember { LocalDate.now().minusYears(3) }
+//    val rangeEnd = maxOf(state.simulatedThrough, LocalDate.now().plusDays(DEFAULT_SIMULATION_DAYS))
 
     BackHandler(enabled = selection.isInSelectionMode) { selection.exitSelectionMode() }
 
@@ -218,65 +220,57 @@ fun OverviewScreen(
             }
         }
 
-        BoxWithConstraints(Modifier.fillMaxSize()) {
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .overviewDaySwipe(
-                        threshold = constraints.maxWidth.toFloat() / 4.0f,
-                    ) { dayOffset ->
-                        val target = state.day.plusDays(dayOffset.toLong())
-                        if (target in rangeStart..rangeEnd) onDaySelected(target)
-                    },
-            ) {
-                AnimatedContent(
-                    targetState = state.day,
-                    transitionSpec = {
-                        // Match the content movement to the swipe: later days enter from the right.
-                        overviewDaySlideDirection(initialState, targetState)?.let { slideDirection ->
-                            val direction = when (slideDirection) {
-                                OverviewDaySlideDirection.LEFT -> AnimatedContentTransitionScope.SlideDirection.Left
-                                OverviewDaySlideDirection.RIGHT -> AnimatedContentTransitionScope.SlideDirection.Right
-                            }
-                            (
-                                    slideIntoContainer(towards = direction, animationSpec = tween(500)) togetherWith
-                                            (
-                                                    slideOutOfContainer(towards = direction, animationSpec = tween(500)) +
-                                                            ExitTransition.KeepUntilTransitionsFinished
-                                                    )
-                                    )
-                                .using(SizeTransform(clip = false))
-                                .apply { targetContentZIndex = 1f }
-                        } ?: (EnterTransition.None togetherWith ExitTransition.None)
-                    },
-                    contentAlignment = Alignment.TopStart,
-                    label = "overview_day_content",
-                    modifier = Modifier.fillMaxSize(),
-                ) { content ->
-                    OverviewEventList(
-                        events = dayContents[content] ?: persistentListOf(),
-                        relativeTimeMinute = state.relativeTimeMinute,
-                        selection = selection,
-                        onEventClick = onEventClick,
-                        onEnterSelectionMode = onEnterSelectionMode,
-                        onAction = { button, event -> onAction(button, listOf(event)) },
-                        // The day sliding out keeps its list until the transition ends; only the selected day scrolls.
-                        scrollTargetEventIds = if (content == state.day) state.scrollTargetEventIds else persistentSetOf(),
-                        onScrolledToTarget = onScrolledToTarget,
-                        modifier = Modifier.padding(end = 8.dp),
-                    )
-                }
-
-                ExtendedFloatingActionButton(
-                    onClick = onLogManualDose,
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(16.dp)
-                        .testTag(OverviewTestTags.LOG_MANUAL_DOSE),
-                    icon = { Icon(painterResource(CoreUiR.drawable.capsule), contentDescription = null) },
-                    text = { Text(stringResource(CoreUiR.string.log_additional_dose), maxLines = 2) },
+        Box(
+            Modifier
+                .fillMaxSize()
+        ) {
+            AnimatedContent(
+                targetState = state.day,
+                transitionSpec = {
+                    // Match the content movement to the swipe: later days enter from the right.
+                    overviewDaySlideDirection(initialState, targetState)?.let { slideDirection ->
+                        val direction = when (slideDirection) {
+                            OverviewDaySlideDirection.LEFT -> AnimatedContentTransitionScope.SlideDirection.Left
+                            OverviewDaySlideDirection.RIGHT -> AnimatedContentTransitionScope.SlideDirection.Right
+                        }
+                        (
+                                slideIntoContainer(towards = direction, animationSpec = tween(500)) togetherWith
+                                        (
+                                                slideOutOfContainer(towards = direction, animationSpec = tween(500)) +
+                                                        ExitTransition.KeepUntilTransitionsFinished
+                                                )
+                                )
+                            .using(SizeTransform(clip = false))
+                            .apply { targetContentZIndex = 1f }
+                    } ?: (EnterTransition.None togetherWith ExitTransition.None)
+                },
+                contentAlignment = Alignment.TopStart,
+                label = "overview_day_content",
+                modifier = Modifier.fillMaxSize(),
+            ) { content ->
+                OverviewEventList(
+                    events = dayContents[content] ?: persistentListOf(),
+                    relativeTimeMinute = state.relativeTimeMinute,
+                    selection = selection,
+                    onEventClick = onEventClick,
+                    onEnterSelectionMode = onEnterSelectionMode,
+                    onAction = { button, event -> onAction(button, listOf(event)) },
+                    // The day sliding out keeps its list until the transition ends; only the selected day scrolls.
+                    scrollTargetEventIds = if (content == state.day) state.scrollTargetEventIds else persistentSetOf(),
+                    onScrolledToTarget = onScrolledToTarget,
+                    modifier = Modifier.padding(end = 8.dp),
                 )
             }
+
+            ExtendedFloatingActionButton(
+                onClick = onLogManualDose,
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(16.dp)
+                    .testTag(OverviewTestTags.LOG_MANUAL_DOSE),
+                icon = { Icon(painterResource(CoreUiR.drawable.capsule), contentDescription = null) },
+                text = { Text(stringResource(CoreUiR.string.log_additional_dose), maxLines = 2) },
+            )
         }
     }
 }
