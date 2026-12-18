@@ -1,9 +1,13 @@
+<!-- Material Symbols Rounded "shopping_cart". The source viewBox is "0 -960 960 960", which Android
+     vectors cannot express, so the group shifts the path down instead of rewriting its coordinates. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="16dp"
-    android:height="16dp"
-    android:viewportWidth="16"
-    android:viewportHeight="16">
-  <path
-      android:pathData="M0,2.5A0.5,0.5 0,0 1,0.5 2H2a0.5,0.5 0,0 1,0.485 0.379L2.89,4H14.5a0.5,0.5 0,0 1,0.485 0.621l-1.5,6A0.5,0.5 0,0 1,13 11H4a0.5,0.5 0,0 1,-0.485 -0.379L1.61,3H0.5a0.5,0.5 0,0 1,-0.5 -0.5M3.14,5l1.25,5h8.22l1.25,-5zM5,13a1,1 0,1 0,0 2,1 1,0 0,0 0,-2m-2,1a2,2 0,1 1,4 0,2 2,0 0,1 -4,0m9,-1a1,1 0,1 0,0 2,1 1,0 0,0 0,-2m-2,1a2,2 0,1 1,4 0,2 2,0 0,1 -4,0"
-      android:fillColor="?android:colorForeground"/>
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:pathData="M223.5-103.5Q200-127 200-160t23.5-56.5Q247-240 280-240t56.5 23.5Q360-193 360-160t-23.5 56.5Q313-80 280-80t-56.5-23.5Zm400 0Q600-127 600-160t23.5-56.5Q647-240 680-240t56.5 23.5Q760-193 760-160t-23.5 56.5Q713-80 680-80t-56.5-23.5ZM246-720l96 200h280l110-200H246Zm-38-80h590q23 0 35 20.5t1 41.5L692-482q-11 20-29.5 31T622-440H324l-44 80h440q17 0 28.5 11.5T760-320q0 17-11.5 28.5T720-280H280q-45 0-68-39.5t-2-78.5l54-98-144-304H80q-17 0-28.5-11.5T40-840q0-17 11.5-28.5T80-880h65q11 0 21 6t15 17l27 57Zm134 280h280-280Z"
+            android:fillColor="?android:colorForeground" />
+    </group>
 </vector>

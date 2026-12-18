@@ -1,9 +1,13 @@
+<!-- Material Symbols Rounded "arrow_downward". The source viewBox is "0 -960 960 960", which Android
+     vectors cannot express, so the group shifts the path down instead of rewriting its coordinates. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="16dp"
-    android:height="16dp"
-    android:viewportWidth="16"
-    android:viewportHeight="16">
-  <path
-      android:pathData="M3.5,2.5a0.5,0.5 0,0 0,-1 0v8.793l-1.146,-1.147a0.5,0.5 0,0 0,-0.708 0.708l2,1.999 0.007,0.007a0.497,0.497 0,0 0,0.7 -0.006l2,-2a0.5,0.5 0,0 0,-0.707 -0.708L3.5,11.293zM7,3.5a0.5,0.5 0,0 1,0.5 -0.5h7a0.5,0.5 0,0 1,0 1h-7a0.5,0.5 0,0 1,-0.5 -0.5M7.5,6a0.5,0.5 0,0 0,0 1h5a0.5,0.5 0,0 0,0 -1zM7.5,9a0.5,0.5 0,0 0,0 1h3a0.5,0.5 0,0 0,0 -1zM7.5,12a0.5,0.5 0,0 0,0 1h1a0.5,0.5 0,0 0,0 -1z"
-      android:fillColor="?attr/colorOnPrimarySurface"/>
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:pathData="M440-313v-447q0-17 11.5-28.5T480-800q17 0 28.5 11.5T520-760v447l196-196q12-12 28-11.5t28 12.5q11 12 11.5 28T772-452L508-188q-6 6-13 8.5t-15 2.5q-8 0-15-2.5t-13-8.5L188-452q-11-11-11-27.5t11-28.5q12-12 28.5-12t28.5 12l195 195Z"
+            android:fillColor="?attr/colorOnPrimarySurface" />
+    </group>
 </vector>

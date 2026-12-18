@@ -1,13 +1,13 @@
+<!-- Material Symbols Rounded "align_horizontal_right". The source viewBox is "0 -960 960 960",
+     which Android vectors cannot express, so the group shifts the path down instead of rewriting its coordinates. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="16dp"
-    android:height="16dp"
-    android:viewportWidth="16"
-    android:viewportHeight="16">
-  <path
-      android:pathData="M14.5,1a0.5,0.5 0,0 0,-0.5 0.5v13a0.5,0.5 0,0 0,1 0v-13a0.5,0.5 0,0 0,-0.5 -0.5"
-      android:fillColor="?android:colorForeground"
-      android:fillType="evenOdd"/>
-  <path
-      android:pathData="M13,7a1,1 0,0 0,-1 -1H2a1,1 0,0 0,-1 1v2a1,1 0,0 0,1 1h10a1,1 0,0 0,1 -1z"
-      android:fillColor="?android:colorForeground"/>
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:pathData="M811.5-91.5Q800-103 800-120v-720q0-17 11.5-28.5T840-880q17 0 28.5 11.5T880-840v720q0 17-11.5 28.5T840-80q-17 0-28.5-11.5ZM380-280q-25 0-42.5-17.5T320-340q0-25 17.5-42.5T380-400h280q25 0 42.5 17.5T720-340q0 25-17.5 42.5T660-280H380ZM140-560q-25 0-42.5-17.5T80-620q0-25 17.5-42.5T140-680h520q25 0 42.5 17.5T720-620q0 25-17.5 42.5T660-560H140Z"
+            android:fillColor="?android:colorForeground" />
+    </group>
 </vector>

@@ -1,10 +1,14 @@
+<!-- Material Symbols Rounded "chevron_left". The source viewBox is "0 -960 960 960", which Android
+     vectors cannot express, so the group shifts the path down instead of rewriting its coordinates. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="16dp"
-    android:height="16dp"
-    android:viewportWidth="16"
-    android:viewportHeight="16">
-  <path
-      android:pathData="M11.354,1.646a0.5,0.5 0,0 1,0 0.708L5.707,8l5.647,5.646a0.5,0.5 0,0 1,-0.708 0.708l-6,-6a0.5,0.5 0,0 1,0 -0.708l6,-6a0.5,0.5 0,0 1,0.708 0"
-      android:fillColor="?android:colorForeground"
-      android:fillType="evenOdd"/>
+    android:autoMirrored="true"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:pathData="m432-480 156 156q11 11 11 28t-11 28q-11 11-28 11t-28-11L348-452q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l184-184q11-11 28-11t28 11q11 11 11 28t-11 28L432-480Z"
+            android:fillColor="?android:colorForeground" />
+    </group>
 </vector>
